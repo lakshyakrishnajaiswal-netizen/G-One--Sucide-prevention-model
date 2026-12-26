@@ -9,8 +9,25 @@ async function real(path, body) {
     headers: { 'Content-Type': 'application/json', ...(user() && { Authorization: `Bearer ${user().token}` }) },
     body: body && JSON.stringify(body),
   })
-  if (!res.ok) throw new Error(res.status === 409 ? 'No check-in to assess yet.' : `Request failed (${res.status}).`)
-  return res.json()
+  if (!res.ok) {
+    let msg = `Request failed (${res.status}).`
+    try {
+      const err = await res.json()
+      if (typeof err?.detail === 'string') msg = err.detail
+      else if (Array.isArray(err?.detail) && err.detail.length) {
+        msg = err.detail.map(d => `${d.loc?.slice(1).join('.') || 'input'}: ${d.msg}`).join('; ')
+      }
+    } catch {}
+    throw new Error(msg)
+  }
+  const data = await res.json()
+  if (!body && Array.isArray(data)) {
+    const timeKey = path.endsWith('/checkins') ? 'created_at'
+      : path.endsWith('/history') ? 'generated_at'
+      : path.endsWith('/reviews') ? 'reviewed_at' : null
+    if (timeKey) return [...data].sort((a, b) => new Date(a[timeKey]) - new Date(b[timeKey]))
+  }
+  return data
 }
 
 const now = () => new Date().toISOString()
