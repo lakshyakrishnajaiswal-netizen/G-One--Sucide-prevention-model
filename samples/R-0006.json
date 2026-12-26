@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "report_id": "R-0006",
+  "generated_at": "2026-12-20T18:00:00+05:30",
+  "patient": {
+    "patient_id": "P-002",
+    "name": "Demo Patient B",
+    "age": 31,
+    "sex": "M"
+  },
+  "assessment": {
+    "method": "demo_rules",
+    "risk_level": "low",
+    "likelihood": null,
+    "score": 6,
+    "reasons": [
+      "PHQ-9 total 6"
+    ],
+    "markers": {
+      "past_attempts": null,
+      "coexisting_conditions": null,
+      "sudden_changes": null,
+      "crisis_language": null
+    }
+  },
+  "source_record_ids": [
+    "C-006"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "report_id": "R-0007",
+  "generated_at": "2026-12-07T18:00:00+05:30",
+  "patient": {
+    "patient_id": "P-003",
+    "name": "Demo Patient C",
+    "age": 19,
+    "sex": "F"
+  },
+  "assessment": {
+    "method": "demo_rules",
+    "risk_level": "medium",
+    "likelihood": null,
+    "score": 15,
+    "reasons": [
+      "PHQ-9 total 15",
+      "Slept 5 hours",
+      "Mood 2 out of 5"
+    ],
+    "markers": {
+      "past_attempts": null,
+      "coexisting_conditions": null,
+      "sudden_changes": null,
+      "crisis_language": null
+    }
+  },
+  "source_record_ids": [
+    "C-007"
+  ]
+}

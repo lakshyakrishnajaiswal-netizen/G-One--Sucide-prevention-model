@@ -1,0 +1,173 @@
+[
+  {
+    "checkin_id": "C-001",
+    "patient_id": "P-001",
+    "created_at": "2026-12-05T18:00:00+05:30",
+    "mood": 4,
+    "sleep_hours": 7,
+    "note": "Busy week with exams.",
+    "phq9": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-002",
+    "patient_id": "P-001",
+    "created_at": "2026-12-12T18:00:00+05:30",
+    "mood": 3,
+    "sleep_hours": 5,
+    "note": "Sleeping less than usual.",
+    "phq9": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-003",
+    "patient_id": "P-001",
+    "created_at": "2026-12-19T18:00:00+05:30",
+    "mood": 2,
+    "sleep_hours": 4,
+    "note": "Tired and keeping to myself.",
+    "phq9": [
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-004",
+    "patient_id": "P-002",
+    "created_at": "2026-12-06T18:00:00+05:30",
+    "mood": 3,
+    "sleep_hours": 5,
+    "note": "Work has been stressful.",
+    "phq9": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-005",
+    "patient_id": "P-002",
+    "created_at": "2026-12-13T18:00:00+05:30",
+    "mood": 3,
+    "sleep_hours": 6.5,
+    "note": "A little better.",
+    "phq9": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-006",
+    "patient_id": "P-002",
+    "created_at": "2026-12-20T18:00:00+05:30",
+    "mood": 4,
+    "sleep_hours": 7.5,
+    "note": "Met friends this week.",
+    "phq9": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-007",
+    "patient_id": "P-003",
+    "created_at": "2026-12-07T18:00:00+05:30",
+    "mood": 2,
+    "sleep_hours": 5,
+    "note": "Not enjoying things.",
+    "phq9": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "checkin_id": "C-008",
+    "patient_id": "P-003",
+    "created_at": "2026-12-14T18:00:00+05:30",
+    "mood": 2,
+    "sleep_hours": 4,
+    "note": "Everything feels heavy.",
+    "phq9": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1
+    ]
+  },
+  {
+    "checkin_id": "C-009",
+    "patient_id": "P-003",
+    "created_at": "2026-12-21T18:00:00+05:30",
+    "mood": 1,
+    "sleep_hours": 3,
+    "note": "Finding it very hard to cope.",
+    "phq9": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1
+    ]
+  }
+]
