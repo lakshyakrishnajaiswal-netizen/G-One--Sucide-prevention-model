@@ -19,9 +19,10 @@ def seed() -> None:
     if len(password) < 8 or password.startswith("change-me"):
         sys.exit("Set DOCTOR_PASSWORD (8+ characters) in .env first.")
     database.init_db()
-    checkins = json.loads((SAMPLES / "checkins.json").read_text(encoding="utf-8"))
-    reports = [(Report.model_validate_json(text), text) for text in
-               (p.read_text(encoding="utf-8-sig") for p in sorted(SAMPLES.glob("R-*.json")))]
+    checkins = json.loads((SAMPLES / "checkins.json").read_text(encoding="utf-8")) if (SAMPLES / "checkins.json").exists() else []
+    reports = ([(Report.model_validate_json(text), text) for text in
+                (p.read_text(encoding="utf-8-sig") for p in sorted(SAMPLES.glob("R-*.json")))]
+               if SAMPLES.exists() else [])
 
     with database.connect(write=True) as conn:
         # running again also updates the doctor's password from .env
