@@ -17,6 +17,7 @@ import assessor
 import auth
 import database
 import quiz
+import supabase_reader
 from models import (Analytics, Checkin, CheckinIn, CheckinSaved, Login, ModelMetrics, Patient,
                     PatientDetail, PatientItem, QuizRequest, QuizStep, Register, Report, Review,
                     ReviewIn, Saved, Session, VoiceRecord)
@@ -75,6 +76,14 @@ def patient_or_404(patient_id: str) -> dict:
 @app.get("/")
 def hello():
     return {"message": "hello"}
+
+
+@app.get("/api/sessions")
+def list_voice_sessions():
+    try:
+        return supabase_reader.fetch_sessions()
+    except Exception as exc:
+        raise HTTPException(502, f"Failed to read Supabase sessions: {exc}")
 
 
 # ---------- auth ----------
@@ -143,6 +152,17 @@ def get_history(patient_id: str):
 def get_checkins(patient_id: str):
     patient_or_404(patient_id)
     return database.checkins(patient_id)
+
+
+@app.post("/api/patients/{patient_id}/checkins", dependencies=DOCTOR, status_code=201,
+          response_model=CheckinSaved)
+def add_patient_checkin(patient_id: str, body: CheckinIn):
+    patient_or_404(patient_id)
+    created_at = database.now_iso()
+    with database.connect(write=True) as conn:
+        checkin_id = database.add_checkin(conn, patient_id, body.model_dump(), created_at)
+    return {"checkin_id": checkin_id, "created_at": created_at,
+            "show_help": database.show_help(body.phq9)}
 
 
 @app.post("/api/patients/{patient_id}/assess", dependencies=DOCTOR, status_code=201,

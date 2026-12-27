@@ -1,0 +1,319 @@
+[
+  {
+    "session_id": "call_20261226_145012_a4f91c",
+    "started_at": "2026-12-26T14:50:12.104Z",
+    "ended_at": "2026-12-26T14:52:48.620Z",
+    "status": "completed",
+    "duration_seconds": 156.516,
+    "call_attributes": {
+      "channel": "web_mic_direct",
+      "language": "en-IN",
+      "persona": "friend_checkin",
+      "agent_name": "Simran",
+      "asr_provider": "sarvam",
+      "asr_model": "saaras:v4",
+      "llm_provider": "gemini",
+      "llm_model": "gemini-3.1-flash-lite",
+      "analysis_model": "gemini-3.5-flash-lite",
+      "tts_provider": "sarvam",
+      "tts_model": "bulbul:v4-flash",
+      "voice": "simran_en_therapist",
+      "sample_rate_hz": 16000
+    },
+    "metrics": {
+      "total_turns": 6,
+      "user_turns": 2,
+      "assistant_turns": 4,
+      "patient_word_count": 37,
+      "agent_word_count": 64,
+      "avg_patient_words_per_turn": 18.5,
+      "patient_engagement_ratio": 0.366,
+      "avg_asr_ms": 284.5,
+      "avg_llm_ms": 742.1,
+      "avg_tts_ms": 489.3,
+      "avg_total_response_ms": 1412.6
+    },
+    "full_transcript": [
+      {
+        "entry_index": 1,
+        "timestamp": "2026-12-26T14:50:12.104Z",
+        "elapsed_seconds": 0,
+        "speaker": "agent",
+        "text": "Hey! It's Simran here, just calling to check in on you. How have things been going lately?"
+      },
+      {
+        "entry_index": 2,
+        "timestamp": "2026-12-26T14:50:24.310Z",
+        "elapsed_seconds": 12.206,
+        "speaker": "patient",
+        "text": "Honestly yaar, work pressure is crazy and I barely slept all week. Sometimes I feel like just disappearing.",
+        "language_detected": "en-IN"
+      },
+      {
+        "entry_index": 3,
+        "timestamp": "2026-12-26T14:50:25.840Z",
+        "elapsed_seconds": 13.736,
+        "speaker": "agent",
+        "text": "Arre yaar, that sounds so exhausting. Have you been able to talk to anyone close to you about how heavy things feel?"
+      },
+      {
+        "entry_index": 4,
+        "timestamp": "2026-12-26T14:51:04.112Z",
+        "elapsed_seconds": 52.008,
+        "speaker": "patient",
+        "text": "Not really, I don't want to burden my family. Anyway, I have to go now, talk to you later.",
+        "language_detected": "en-IN"
+      },
+      {
+        "entry_index": 5,
+        "timestamp": "2026-12-26T14:51:05.920Z",
+        "elapsed_seconds": 53.816,
+        "speaker": "agent",
+        "text": "Take good care of yourself. I'm always here whenever you feel like talking again. Bye for now."
+      }
+    ],
+    "formatted_transcript": "[00:00] AGENT: Hey! It's Simran here, just calling to check in on you. How have things been going lately?\n[00:12] PATIENT: Honestly yaar, work pressure is crazy and I barely slept all week. Sometimes I feel like just disappearing.\n[00:13] AGENT: Arre yaar, that sounds so exhausting. Have you been able to talk to anyone close to you about how heavy things feel?\n[00:52] PATIENT: Not really, I don't want to burden my family. Anyway, I have to go now, talk to you later.\n[00:53] AGENT: Take good care of yourself. I'm always here whenever you feel like talking again. Bye for now.",
+    "entries": [
+      {
+        "entry_index": 1,
+        "timestamp": "2026-12-26T14:50:12.104Z",
+        "elapsed_seconds": 0,
+        "role": "assistant",
+        "text": "Hey! It's Simran here, just calling to check in on you. How have things been going lately?",
+        "metadata": {
+          "type": "greeting"
+        }
+      },
+      {
+        "entry_index": 2,
+        "timestamp": "2026-12-26T14:50:24.310Z",
+        "elapsed_seconds": 12.206,
+        "role": "user",
+        "text": "Honestly yaar, work pressure is crazy and I barely slept all week. Sometimes I feel like just disappearing.",
+        "language_detected": "en-IN",
+        "audio_duration_ms": 4820,
+        "latency_ms": {
+          "asr": 291.4
+        }
+      },
+      {
+        "entry_index": 3,
+        "timestamp": "2026-12-26T14:50:25.840Z",
+        "elapsed_seconds": 13.736,
+        "role": "assistant",
+        "text": "Arre yaar, that sounds so exhausting. Have you been able to talk to anyone close to you about how heavy things feel?",
+        "latency_ms": {
+          "asr": 291.4,
+          "llm": 742.1,
+          "tts": 560.2,
+          "first_audio": 1198.4,
+          "total": 1530.2
+        }
+      },
+      {
+        "entry_index": 4,
+        "timestamp": "2026-12-26T14:51:04.112Z",
+        "elapsed_seconds": 52.008,
+        "role": "user",
+        "text": "Not really, I don't want to burden my family. Anyway, I have to go now, talk to you later.",
+        "language_detected": "en-IN",
+        "audio_duration_ms": 4120,
+        "latency_ms": {
+          "asr": 277.6
+        }
+      },
+      {
+        "entry_index": 5,
+        "timestamp": "2026-12-26T14:51:05.920Z",
+        "elapsed_seconds": 53.816,
+        "role": "assistant",
+        "text": "Take good care of yourself. I'm always here whenever you feel like talking again. Bye for now.",
+        "metadata": {
+          "type": "farewell"
+        },
+        "latency_ms": {
+          "asr": 277.6,
+          "tts": 418.4,
+          "total": 1295.0
+        }
+      }
+    ],
+    "turn_evaluations": [
+      {
+        "entry_index": 2,
+        "evaluated_at": "2026-12-26T14:50:25.610Z",
+        "classification": "tentative_to_get_into",
+        "risk_level_score": 0.55,
+        "confidence": 0.85,
+        "mood_and_affect": "exhausted and overwhelmed",
+        "emotional_intensity_0_to_10": 6,
+        "tendency_direction": "stable",
+        "detected_signals": [
+          "work pressure",
+          "sleep deprivation",
+          "passive escapism ('disappearing')"
+        ],
+        "brief_clinical_note": "Patient reported severe sleep loss, work stress, and passive desire to disappear without stating an active plan."
+      }
+    ],
+    "risk_report": {
+      "screening_disclaimer": "Automated conversational screening and clinical decision-support summary for licensed clinician review; not a standalone medical diagnosis.",
+      "evaluated_at": "2026-12-26T14:52:48.510Z",
+      "classification": "tentative_to_get_into",
+      "severity_tier": "moderate",
+      "risk_level_score": 0.62,
+      "confidence": 0.88,
+      "key_highlights": [
+        "Patient endorsed passive escapist ideation ('feel like just disappearing').",
+        "Expressed perceived burdensomeness toward family and avoided reaching out for support.",
+        "Reported significant sleep deprivation and high work stress over the past week."
+      ],
+      "mood_and_affect_assessment": {
+        "primary_mood": "exhausted",
+        "secondary_emotions": [
+          "overwhelmed",
+          "guarded",
+          "guilty"
+        ],
+        "affect_range": "restricted",
+        "emotional_intensity_0_to_10": 6.5,
+        "energy_and_psychomotor_impression": "fatigued and drained following poor sleep",
+        "mood_shifts_during_call": "Shared distress initially, then withdrew when personal support was explored."
+      },
+      "conversation_tendency": {
+        "overall_trajectory": "worsening",
+        "openness_and_rapport": "hesitant",
+        "cognitive_distortions_or_patterns": [
+          "perceived_burdensomeness",
+          "avoidance_of_support"
+        ],
+        "progression_summary": "Opened with work exhaustion and passive escapism, then expressed reluctance to burden family and ended the call early."
+      },
+      "suicidal_risk_profile": {
+        "passive_ideation": true,
+        "active_ideation_without_plan": false,
+        "active_ideation_with_method_or_plan": false,
+        "stated_intent": false,
+        "preparatory_or_farewell_behavior": false,
+        "non_suicidal_self_injury_mentions": false,
+        "imminent_danger_flag": false,
+        "clinical_notes": "Endorsed passive escapist ideation ('disappearing') alongside perceived burdensomeness and early call termination, without explicit plan or intent."
+      },
+      "possible_reasons_and_triggers": [
+        {
+          "category": "work_academic",
+          "factor": "High workplace pressure",
+          "evidence": "Patient stated work pressure has been overwhelming.",
+          "impact_severity": "high"
+        },
+        {
+          "category": "health_sleep",
+          "factor": "Severe sleep deprivation",
+          "evidence": "Reported barely sleeping all week.",
+          "impact_severity": "high"
+        },
+        {
+          "category": "relationship_family",
+          "factor": "Reluctance to share distress with family",
+          "evidence": "Stated not wanting to burden family.",
+          "impact_severity": "moderate"
+        }
+      ],
+      "biopsychosocial_symptoms": {
+        "sleep_disturbance": {
+          "present": true,
+          "notes": "Barely slept all week"
+        },
+        "appetite_or_weight_changes": {
+          "present": false,
+          "notes": null
+        },
+        "anhedonia_loss_of_interest": {
+          "present": false,
+          "notes": null
+        },
+        "fatigue_or_low_energy": {
+          "present": true,
+          "notes": "Drained from work and poor sleep"
+        },
+        "worthlessness_or_excessive_guilt": {
+          "present": false,
+          "notes": null
+        },
+        "perceived_burdensomeness": {
+          "present": true,
+          "notes": "Explicitly stated not wanting to burden family"
+        },
+        "thwarted_belongingness_isolation": {
+          "present": true,
+          "notes": "Avoids talking to family or close contacts"
+        },
+        "agitation_or_anxiety": {
+          "present": true,
+          "notes": "High work-related stress"
+        },
+        "hopelessness_about_future": {
+          "present": false,
+          "notes": null
+        },
+        "substance_use_mentions": {
+          "present": false,
+          "notes": null
+        }
+      },
+      "protective_factors_and_strengths": {
+        "factors": [
+          "Initial willingness to answer check-in call",
+          "Awareness of family presence"
+        ],
+        "coping_mechanisms_observed": [
+          "Verbalized distress briefly"
+        ],
+        "social_support_available": "limited"
+      },
+      "key_evidence_quotes": [
+        {
+          "entry_index": 2,
+          "speaker": "patient",
+          "quote": "Honestly yaar, work pressure is crazy and I barely slept all week. Sometimes I feel like just disappearing.",
+          "clinical_significance": "Indicates sleep loss, burnout, and passive escapist ideation.",
+          "tag": "passive_ideation"
+        },
+        {
+          "entry_index": 4,
+          "speaker": "patient",
+          "quote": "Not really, I don't want to burden my family. Anyway, I have to go now, talk to you later.",
+          "clinical_significance": "Indicates perceived burdensomeness and withdrawal when support is discussed.",
+          "tag": "perceived_burdensomeness"
+        }
+      ],
+      "differential_clinical_impressions": {
+        "observed_symptom_clusters": [
+          "acute_burnout",
+          "sleep_deprivation_syndrome",
+          "depressive_features"
+        ],
+        "areas_to_probe_next_session": [
+          "Clarify frequency and intent behind thoughts of 'disappearing'",
+          "Explore barriers to confiding in family and identify safe support contacts",
+          "Assess duration and severity of insomnia"
+        ]
+      },
+      "care_plan_and_recommendations": {
+        "urgency_level": "urgent_24h_followup",
+        "safety_planning_needed": true,
+        "recommended_next_steps": [
+          "Schedule a direct clinician check-in within 24 hours to assess passive ideation and safety",
+          "Conduct sleep-hygiene and workload-stress stabilization",
+          "Collaboratively build a crisis safety plan with trusted contacts"
+        ],
+        "suggested_therapeutic_modalities": [
+          "CBT for burnout and cognitive reframing",
+          "CAMS safety planning",
+          "CBT-I / sleep hygiene"
+        ]
+      },
+      "overall_clinical_narrative": "The patient presented during a friend-style check-in with high fatigue and work-related distress following a week of severe sleep deprivation. Across the brief call, they disclosed passive escapist ideation ('feel like just disappearing') and expressed perceived burdensomeness regarding family before ending the conversation early. No explicit suicidal plan or intent was stated, placing the session in the tentative_to_get_into risk category. Proactive clinician follow-up within 24 hours is recommended to evaluate safety directly, address insomnia and burnout, and strengthen support engagement."
+    }
+  }
+]

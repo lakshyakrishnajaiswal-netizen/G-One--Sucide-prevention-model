@@ -70,10 +70,22 @@ def test_doctor_only(client, path):
 def test_patient_cannot_act_as_doctor(client):
     me = patient(client)
     assert client.post("/api/patients/P-001/assess", headers=me).status_code == 403
+    assert client.post("/api/patients/P-001/checkins", headers=me, json=CALM).status_code == 403
     assert client.post("/api/reports/R-0001/review", headers=me,
                        json={"note": "", "next_step": ""}).status_code == 403
     assert client.delete("/api/reports/R-0001", headers=me).status_code == 403
     assert client.get("/api/me", headers=doctor(client)).status_code == 403
+
+
+def test_doctor_can_record_checkin_and_assess(client):
+    doc = doctor(client)
+    reg = client.post("/api/auth/register", json=ASHA)
+    assert reg.status_code == 201
+    pid = reg.json()["patient_id"]
+    chk = client.post(f"/api/patients/{pid}/checkins", headers=doc, json={**CALM, "mood": 2, "phq9": [2] * 6 + [0] * 3})
+    assert chk.status_code == 201
+    rep = client.post(f"/api/patients/{pid}/assess", headers=doc)
+    assert rep.status_code == 201 and rep.json()["assessment"]["risk_level"] == "medium"
 
 
 def test_demo_flow(client):
