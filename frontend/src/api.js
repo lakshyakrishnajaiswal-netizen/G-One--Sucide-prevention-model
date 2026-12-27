@@ -1,5 +1,7 @@
 // All data access. Mock mode is used when VITE_API_URL is empty.
-const BASE = import.meta.env.VITE_API_URL
+const RAW_BASE = (import.meta.env.VITE_API_URL || '').trim()
+const USE_REAL = Boolean(RAW_BASE)
+const BASE = RAW_BASE === '/' ? '' : RAW_BASE.replace(/\/$/, '')
 export const user = () => JSON.parse(sessionStorage.getItem('user') || 'null')
 export const logout = () => sessionStorage.removeItem('user')
 
@@ -112,7 +114,7 @@ function mock(path, body) {
   return { patient: p, latest: p.history.at(-1) ?? null }
 }
 
-export const api = async (path, body) => (BASE ? real(path, body) : mock(path, body))
+export const api = async (path, body) => (USE_REAL ? real(path, body) : mock(path, body))
 export async function login(email, password) {
   const u = await api('/api/auth/login', { email, password })
   sessionStorage.setItem('user', JSON.stringify(u)); return u

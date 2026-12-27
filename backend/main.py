@@ -31,6 +31,12 @@ async def lifespan(app: FastAPI):
     if not os.getenv("API_KEY"):
         raise RuntimeError("API_KEY is not set. Copy .env.example to .env and set it.")
     database.init_db()
+    if os.getenv("VERCEL") and os.getenv("DOCTOR_PASSWORD"):
+        with database.connect() as conn:
+            has_users = conn.execute("SELECT 1 FROM users LIMIT 1").fetchone()
+        if not has_users:
+            import seed
+            seed.seed()
     yield
 
 

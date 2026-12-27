@@ -9,7 +9,7 @@ from pathlib import Path
 
 from models import to_utc_micros
 
-DEFAULT_DB = Path(__file__).parent / "app.db"
+DEFAULT_DB = Path("/tmp/app.db") if os.getenv("VERCEL") else Path(__file__).parent / "app.db"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
